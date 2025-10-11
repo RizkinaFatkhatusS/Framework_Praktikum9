@@ -11,14 +11,20 @@
                 </div>
 
                 <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                <div class="hidden sm:-my-px sm:ms-10 sm:flex space-x-8">
+                    <!-- Menu Dashboard -->
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                </div>
-            </div>
 
-            <!-- Settings Dropdown -->
+                    <!-- Tambahan: Menu Product (versi desktop) -->
+                    <x-nav-link :href="route('product-index')" :active="request()->routeIs('product-index')">
+                        {{ __('Product') }}
+                    </x-nav-link>
+                </div>
+            </div> <!-- 🟢 Tambahan baris ini untuk menutup div flex kiri -->
+
+            <!-- Settings Dropdown (sekarang akan pindah ke kanan) -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
@@ -69,6 +75,13 @@
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
+            </x-responsive-nav-link>
+        </div>
+
+        <!-- Tambah : Menu Product Di versi Mobile -->
+        <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link :href="route('product-index')" :active="request()->routeIs('product-index')">
+                {{ __('Product') }}
             </x-responsive-nav-link>
         </div>
 
